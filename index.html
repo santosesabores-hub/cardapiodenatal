@@ -1,4 +1,9 @@
-<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Avisos do cardápio: contraste garantido e leitura clara */
+.xm-notice{display:block!important;max-width:900px;margin:14px auto;padding:14px 16px;background:#fff8e8;color:#252525;border:1px solid #e7cf9a;border-radius:12px;font:500 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.xm-notice[hidden]{display:none!important}
+.pickup-alert{display:block;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff8e8;color:#252525;border:1px solid #e7cf9a;font-size:13px;line-height:1.45}
+</style></head><body>
 <title>Natal | Santos e Sabores</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1006,7 +1011,7 @@ function bind(id,key,mask){
 bind('f-name','name'); bind('f-phone','phone',maskPhone); bind('f-street','street'); bind('f-num','num'); bind('f-comp','comp'); bind('f-hood','hood'); bind('f-city','city'); bind('f-uf','uf'); bind('f-ref','ref'); bind('f-date','date'); bind('f-note','note'); renderAna();
 if(form.date&&['2026-12-24','2026-12-25','2026-12-31','2027-01-01'].indexOf(form.date)===-1){ form.date=''; $('f-date').value=''; save(); }
 $('mode-'+(form.mode==='retirada'?'retirada':'entrega')).checked=true;
-document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.addEventListener('change',function(){form.mode=r.value;deliveryNoticeSync();save();renderCart();}); });
+document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.addEventListener('change',function(){form.mode=r.value;save();renderCart();}); });
 $('send').addEventListener('click',function(e){
   var errs=validate(), box=$('errs');
   if(errs.length){ e.preventDefault(); box.innerHTML=errs.map(function(x){return '<p>'+esc(x)+'</p>';}).join(''); box.hidden=false; box.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); }
